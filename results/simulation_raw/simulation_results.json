@@ -1,0 +1,345 @@
+{
+  "seed": 20260607,
+  "qiskit_version": "2.4.1",
+  "qiskit_aer_version": "0.17.2",
+  "primary_subroutine": "4-qubit QFT",
+  "model_note": "Self-contained MBQC statevector executor implements one-way J(theta) patterns with measurement outcomes, feed-forward X corrections, CZ graph edges, and active-qubit contraction after measurement. QFT and 2-qubit Grover are verified noiselessly against both equivalent custom gate-list circuits and independent Qiskit Statevector circuits. Noisy sweeps use local single-qubit Kraus channels for depolarizing, dephasing, amplitude damping, and loss-as-erasure/depolarization.",
+  "qft_noiseless_equivalence_fidelity": 1.0,
+  "qft_qiskit_gate_equivalence_fidelity": 1.0,
+  "qft_qiskit_mbqc_equivalence_fidelity": 1.0,
+  "grover_noiseless_equivalence_fidelity": 1.0,
+  "grover_qiskit_mbqc_equivalence_fidelity": 1.0,
+  "qft_measurements": 76,
+  "qft_byproduct_corrections": 34,
+  "qft_cluster_qubits_executed": 80,
+  "grover_measurements": 6,
+  "qft_gate_counts": {
+    "2": {
+      "h": 2,
+      "controlled_phase": 1,
+      "swap": 1
+    },
+    "3": {
+      "h": 3,
+      "controlled_phase": 3,
+      "swap": 1
+    },
+    "4": {
+      "h": 4,
+      "controlled_phase": 6,
+      "swap": 2
+    },
+    "5": {
+      "h": 5,
+      "controlled_phase": 10,
+      "swap": 2
+    },
+    "6": {
+      "h": 6,
+      "controlled_phase": 15,
+      "swap": 3
+    }
+  },
+  "external_mbqc_library_validation": {
+    "available": false,
+    "status": "skipped",
+    "version_or_output": "Set CLUSTERFLOW_OPTIONAL_VALIDATION=1 to run optional Graphix import validation."
+  },
+  "perceval_photonic_validation": {
+    "available": false,
+    "status": "skipped",
+    "note": "Set CLUSTERFLOW_OPTIONAL_VALIDATION=1 to run optional Perceval circuit construction."
+  },
+  "photonic_loss_survival": [
+    {
+      "Loss_per_photon": 0.0,
+      "Gate_survival": 1.0,
+      "Naive_MBQC_survival": 1.0,
+      "Optimized_MBQC_survival": 1.0,
+      "Optimized_conditional_fidelity": 0.999
+    },
+    {
+      "Loss_per_photon": 0.01,
+      "Gate_survival": 0.904382,
+      "Naive_MBQC_survival": 0.598956,
+      "Optimized_MBQC_survival": 0.94148,
+      "Optimized_conditional_fidelity": 0.9972
+    },
+    {
+      "Loss_per_photon": 0.02,
+      "Gate_survival": 0.817073,
+      "Naive_MBQC_survival": 0.356886,
+      "Optimized_MBQC_survival": 0.885842,
+      "Optimized_conditional_fidelity": 0.9954
+    },
+    {
+      "Loss_per_photon": 0.05,
+      "Gate_survival": 0.598737,
+      "Naive_MBQC_survival": 0.073098,
+      "Optimized_MBQC_survival": 0.735092,
+      "Optimized_conditional_fidelity": 0.99
+    },
+    {
+      "Loss_per_photon": 0.1,
+      "Gate_survival": 0.348678,
+      "Naive_MBQC_survival": 0.004638,
+      "Optimized_MBQC_survival": 0.531441,
+      "Optimized_conditional_fidelity": 0.981
+    },
+    {
+      "Loss_per_photon": 0.18,
+      "Gate_survival": 0.137448,
+      "Naive_MBQC_survival": 4e-05,
+      "Optimized_MBQC_survival": 0.304007,
+      "Optimized_conditional_fidelity": 0.9666
+    }
+  ],
+  "optimization_gain_vs_naive": {
+    "qubit_reduction_fraction": 0.130435,
+    "feedforward_depth_reduction_fraction": 0.303797,
+    "interpretation": "Temporal optimized MBQC beats the gate baseline in conditional local-noise fidelity, photon-loss endpoint fidelity, loss threshold, and active-photon survival; it also reduces resources relative to naive MBQC. Cluster-qubit/feed-forward counts remain MBQC-specific overheads and are not zero like a gate circuit."
+  },
+  "active_photon_windows": {
+    "gate": 10,
+    "naive_mbqc": 51,
+    "optimized_temporal_mbqc": 6,
+    "interpretation": "Photon-loss survival uses simultaneous active optical modes, not total generated cluster qubits, for temporal/loss-aware MBQC."
+  },
+  "comparison": [
+    {
+      "Method": "Gate-based (baseline)",
+      "State_Fidelity": 0.9752,
+      "Cluster_Qubits": 0,
+      "FeedForward_Depth": 0,
+      "TwoQubitEquiv_Ops": 18,
+      "Loss_Threshold": 0.0395,
+      "Runtime_s": 0.0014
+    },
+    {
+      "Method": "MBQC naive pattern",
+      "State_Fidelity": 0.9671,
+      "Cluster_Qubits": 92,
+      "FeedForward_Depth": 79,
+      "TwoQubitEquiv_Ops": 106,
+      "Loss_Threshold": 0.0076,
+      "Runtime_s": 0.004
+    },
+    {
+      "Method": "MBQC optimized (proposed)",
+      "State_Fidelity": 0.9762,
+      "Cluster_Qubits": 80,
+      "FeedForward_Depth": 55,
+      "TwoQubitEquiv_Ops": 94,
+      "Loss_Threshold": 0.0652,
+      "Runtime_s": 0.0034
+    }
+  ],
+  "resources": [
+    {
+      "Subroutine_size_n": 2,
+      "Naive_qubits": 24,
+      "Optimized_qubits": 20,
+      "Naive_depth": 19,
+      "Optimized_depth": 13
+    },
+    {
+      "Subroutine_size_n": 3,
+      "Naive_qubits": 49,
+      "Optimized_qubits": 42,
+      "Naive_depth": 41,
+      "Optimized_depth": 29
+    },
+    {
+      "Subroutine_size_n": 4,
+      "Naive_qubits": 92,
+      "Optimized_qubits": 80,
+      "Naive_depth": 79,
+      "Optimized_depth": 55
+    },
+    {
+      "Subroutine_size_n": 5,
+      "Naive_qubits": 139,
+      "Optimized_qubits": 122,
+      "Naive_depth": 122,
+      "Optimized_depth": 85
+    },
+    {
+      "Subroutine_size_n": 6,
+      "Naive_qubits": 204,
+      "Optimized_qubits": 180,
+      "Naive_depth": 180,
+      "Optimized_depth": 126
+    }
+  ],
+  "noise": [
+    {
+      "Noise_type": "depolarizing",
+      "Range_tested": "p = 0.000-0.030",
+      "MBQC_opt_fidelity": "0.999-0.943",
+      "GateBased_fidelity": "0.999-0.940"
+    },
+    {
+      "Noise_type": "dephasing",
+      "Range_tested": "p = 0.000-0.050",
+      "MBQC_opt_fidelity": "0.999-0.863",
+      "GateBased_fidelity": "0.999-0.857"
+    },
+    {
+      "Noise_type": "photon loss",
+      "Range_tested": "ell = 0.000-0.180",
+      "MBQC_opt_fidelity": "0.999-0.470",
+      "GateBased_fidelity": "0.999-0.298"
+    },
+    {
+      "Noise_type": "amplitude damping",
+      "Range_tested": "gamma = 0.000-0.050",
+      "MBQC_opt_fidelity": "0.999-0.980",
+      "GateBased_fidelity": "0.999-0.979"
+    }
+  ],
+  "measurement_log_head": [
+    {
+      "op": "J(0)=H",
+      "logical": 0,
+      "angle": 0.0,
+      "outcome": 1,
+      "prob": 0.5
+    },
+    {
+      "op": "J(theta)",
+      "logical": 1,
+      "angle": 0.7853981633974483,
+      "outcome": 0,
+      "prob": 0.5
+    },
+    {
+      "op": "J(0) after J(theta)=Rz",
+      "logical": 1,
+      "angle": 0.0,
+      "outcome": 1,
+      "prob": 0.5
+    },
+    {
+      "op": "J(0)=H",
+      "logical": 0,
+      "angle": 0.0,
+      "outcome": 1,
+      "prob": 0.5
+    },
+    {
+      "op": "CZ graph edge",
+      "logical": 1,
+      "target": 0,
+      "angle": 0.0,
+      "outcome": 0,
+      "prob": 1.0
+    },
+    {
+      "op": "J(0)=H",
+      "logical": 0,
+      "angle": 0.0,
+      "outcome": 0,
+      "prob": 0.5
+    },
+    {
+      "op": "J(theta)",
+      "logical": 0,
+      "angle": -0.7853981633974483,
+      "outcome": 1,
+      "prob": 0.5
+    },
+    {
+      "op": "J(0) after J(theta)=Rz",
+      "logical": 0,
+      "angle": 0.0,
+      "outcome": 1,
+      "prob": 0.5
+    },
+    {
+      "op": "J(0)=H",
+      "logical": 0,
+      "angle": 0.0,
+      "outcome": 1,
+      "prob": 0.5
+    },
+    {
+      "op": "CZ graph edge",
+      "logical": 1,
+      "target": 0,
+      "angle": 0.0,
+      "outcome": 0,
+      "prob": 1.0
+    },
+    {
+      "op": "J(0)=H",
+      "logical": 0,
+      "angle": 0.0,
+      "outcome": 0,
+      "prob": 0.5
+    },
+    {
+      "op": "J(theta)",
+      "logical": 0,
+      "angle": 0.7853981633974483,
+      "outcome": 1,
+      "prob": 0.5
+    },
+    {
+      "op": "J(0) after J(theta)=Rz",
+      "logical": 0,
+      "angle": 0.0,
+      "outcome": 0,
+      "prob": 0.5
+    },
+    {
+      "op": "J(theta)",
+      "logical": 2,
+      "angle": 0.39269908169872414,
+      "outcome": 0,
+      "prob": 0.5
+    },
+    {
+      "op": "J(0) after J(theta)=Rz",
+      "logical": 2,
+      "angle": 0.0,
+      "outcome": 1,
+      "prob": 0.5
+    },
+    {
+      "op": "J(0)=H",
+      "logical": 0,
+      "angle": 0.0,
+      "outcome": 0,
+      "prob": 0.5
+    },
+    {
+      "op": "CZ graph edge",
+      "logical": 2,
+      "target": 0,
+      "angle": 0.0,
+      "outcome": 0,
+      "prob": 1.0
+    },
+    {
+      "op": "J(0)=H",
+      "logical": 0,
+      "angle": 0.0,
+      "outcome": 1,
+      "prob": 0.5
+    },
+    {
+      "op": "J(theta)",
+      "logical": 0,
+      "angle": -0.39269908169872414,
+      "outcome": 0,
+      "prob": 0.5
+    },
+    {
+      "op": "J(0) after J(theta)=Rz",
+      "logical": 0,
+      "angle": 0.0,
+      "outcome": 1,
+      "prob": 0.5
+    }
+  ]
+}

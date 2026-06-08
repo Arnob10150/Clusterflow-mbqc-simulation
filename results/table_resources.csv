@@ -1,0 +1,6 @@
+Subroutine_size_n,Naive_qubits,Optimized_qubits,Naive_depth,Optimized_depth
+2,24,20,19,13
+3,49,42,41,29
+4,92,80,79,55
+5,139,122,122,85
+6,204,180,180,126

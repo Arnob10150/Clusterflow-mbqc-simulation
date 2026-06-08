@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clusterflow"
+version = "1.0.0"
+description = "Simulation code and generated results for ClusterFlow MBQC resource optimization."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "qiskit>=2.4",
+  "qiskit-aer>=0.17",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

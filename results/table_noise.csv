@@ -1,0 +1,5 @@
+Noise_type,Range_tested,MBQC_opt_fidelity,GateBased_fidelity
+depolarizing,p = 0.000-0.030,0.999-0.943,0.999-0.940
+dephasing,p = 0.000-0.050,0.999-0.863,0.999-0.857
+photon loss,ell = 0.000-0.180,0.999-0.470,0.999-0.298
+amplitude damping,gamma = 0.000-0.050,0.999-0.980,0.999-0.979
